@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Workflow } from "../lib/types";
 import apiClient from "../lib/api-client";
@@ -20,8 +19,10 @@ export default function Home() {
     try {
       const response = await apiClient.get('/workflows');
       setWorkflows(response.data);
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message || error.message || "Failed to fetch workflows";
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : (error as any)?.response?.data?.message || "Failed to fetch workflows";
       setError(errorMessage);
       console.error("Failed to fetch workflows:", error);
     } finally {
@@ -35,8 +36,10 @@ export default function Home() {
     try {
       const response = await apiClient.get(`/workflows/${workflowId}`);
       setWorkflow(response.data);
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message || error.message || "Failed to fetch workflow";
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : (error as any)?.response?.data?.message || "Failed to fetch workflow";
       setError(errorMessage);
       console.error("Failed to fetch workflow:", error);
     } finally {
@@ -54,8 +57,10 @@ export default function Home() {
         input: userInput
       });
       setResults(response.data);
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message || error.message || "Failed to execute workflow";
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : (error as any)?.response?.data?.message || "Failed to execute workflow";
       setError(errorMessage);
       console.error("Failed to execute workflow:", error);
     } finally {
