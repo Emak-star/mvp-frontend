@@ -2,6 +2,8 @@
 
 A modern, responsive Next.js frontend for the AI Workflow MVP platform. This application provides an intuitive interface for creating, managing, and executing AI-powered workflows through a seamless connection to a FastAPI backend.
 
+## Visit the site: https://mvp-frontend-main.vercel.app/
+
 ## 📋 Project Description
 
 The AI Workflow MVP Frontend is a comprehensive web application that enables users to:
