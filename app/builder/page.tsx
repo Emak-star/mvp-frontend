@@ -40,7 +40,6 @@ export default function BuilderPage() {
     promptTemplate: ""
   });
   const [loading, setLoading] = useState(false);
-  const [workflowId, setWorkflowId] = useState<string | null>(null);
 
   const addField = () => {
     if (currentField.name.trim() && currentField.promptTemplate.trim()) {

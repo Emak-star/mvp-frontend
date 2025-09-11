@@ -20,9 +20,15 @@ export default function Home() {
       const response = await apiClient.get('/workflows');
       setWorkflows(response.data);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error 
-        ? error.message 
-        : (error as any)?.response?.data?.message || "Failed to fetch workflows";
+      let errorMessage = "Failed to fetch workflows";
+      
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (error && typeof error === 'object' && 'response' in error) {
+        const apiError = error as { response?: { data?: { message?: string } } };
+        errorMessage = apiError.response?.data?.message || errorMessage;
+      }
+      
       setError(errorMessage);
       console.error("Failed to fetch workflows:", error);
     } finally {
@@ -37,9 +43,15 @@ export default function Home() {
       const response = await apiClient.get(`/workflows/${workflowId}`);
       setWorkflow(response.data);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error 
-        ? error.message 
-        : (error as any)?.response?.data?.message || "Failed to fetch workflow";
+      let errorMessage = "Failed to fetch workflow";
+      
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (error && typeof error === 'object' && 'response' in error) {
+        const apiError = error as { response?: { data?: { message?: string } } };
+        errorMessage = apiError.response?.data?.message || errorMessage;
+      }
+      
       setError(errorMessage);
       console.error("Failed to fetch workflow:", error);
     } finally {
@@ -58,9 +70,15 @@ export default function Home() {
       });
       setResults(response.data);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error 
-        ? error.message 
-        : (error as any)?.response?.data?.message || "Failed to execute workflow";
+      let errorMessage = "Failed to execute workflow";
+      
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      } else if (error && typeof error === 'object' && 'response' in error) {
+        const apiError = error as { response?: { data?: { message?: string } } };
+        errorMessage = apiError.response?.data?.message || errorMessage;
+      }
+      
       setError(errorMessage);
       console.error("Failed to execute workflow:", error);
     } finally {
