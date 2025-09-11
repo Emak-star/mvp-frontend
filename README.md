@@ -1,68 +1,92 @@
-# Workflow Manager Frontend
+# AI Workflow MVP - Frontend
 
-A modern Next.js application for managing and executing AI-powered workflows. This frontend provides an intuitive interface for creating workflows, configuring AI prompts, and executing them with user input.
+A modern, responsive Next.js frontend for the AI Workflow MVP platform. This application provides an intuitive interface for creating, managing, and executing AI-powered workflows through a seamless connection to a FastAPI backend.
 
-## 🚀 Features
+## 📋 Project Description
 
-- **Workflow Management**: Browse and select from available workflows
-- **Dynamic Workflow Builder**: Create custom workflows with multiple fields
-- **AI Integration**: Execute workflows with user input and get AI-generated results
-- **Real-time Feedback**: Loading states and error handling for better UX
-- **Responsive Design**: Mobile-friendly interface built with Tailwind CSS
+The AI Workflow MVP Frontend is a comprehensive web application that enables users to:
+
+- **Create Custom Workflows**: Build AI-powered workflows with multiple configurable fields
+- **Execute Workflows**: Run workflows with user input and receive AI-generated outputs
+- **Manage Workflows**: Browse, select, and configure existing workflows
+- **Real-time Processing**: Experience smooth interactions with loading states and error handling
+
+This frontend serves as the user interface for an AI workflow management system, allowing users to define custom prompts, configure data types, and execute complex AI workflows through an intuitive drag-and-drop style interface.
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 14 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **HTTP Client**: Axios
-- **Deployment**: Vercel
+- **Framework**: [Next.js 14](https://nextjs.org/) with App Router
+- **Language**: [TypeScript](https://www.typescriptlang.org/) for type safety
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) for responsive design
+- **HTTP Client**: [Axios](https://axios-http.com/) for API communication
+- **Deployment**: [Vercel](https://vercel.com/) for production hosting
 
-## 📋 Prerequisites
+## ✨ Key Features
+
+- **Workflow Builder**: Create custom AI workflows with multiple configurable fields
+- **Workflow Execution**: Run workflows with user input and receive AI-generated outputs
+- **Dynamic Field Management**: Support for various data types (text, number, email, JSON, etc.)
+- **Real-time Processing**: Loading states and comprehensive error handling
+- **Responsive Design**: Mobile-first interface built with Tailwind CSS
+- **Type Safety**: Full TypeScript integration for robust development
+
+## 🚀 Local Development Setup
+
+### Prerequisites
 
 Before you begin, ensure you have the following installed:
 
 - [Node.js](https://nodejs.org/) (version 18.0 or higher)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- A running FastAPI backend (see backend repository for setup)
+- A running FastAPI backend (see [Backend Repository](#backend-repository) for setup)
 
-## 🚀 Getting Started
+### Installation
 
-### 1. Clone the Repository
+1. **Clone the Repository**
+   ```bash
+   git clone <your-repo-url>
+   cd mvp-frontend
+   ```
 
-```bash
-git clone <your-repo-url>
-cd mvp-frontend
-```
+2. **Install Dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-### 2. Install Dependencies
+3. **Environment Configuration**
+   
+   Create a `.env.local` file in the root directory:
+   ```bash
+   # FastAPI Backend URL
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+   ```
+   
+   **Note**: Update the `NEXT_PUBLIC_API_BASE_URL` to match your FastAPI backend URL.
 
-```bash
-npm install
-# or
-yarn install
-```
-
-### 3. Environment Configuration
-
-Create a `.env.local` file in the root directory:
-
-```bash
-# Next.js Environment Variables
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-```
-
-**Note**: Update the `NEXT_PUBLIC_API_BASE_URL` to match your FastAPI backend URL.
-
-### 4. Start the Development Server
-
+4. **Start the Development Server**
 ```bash
 npm run dev
 # or
 yarn dev
-```
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+5. **Access the Application**
+   
+   Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+
+## 🔗 Backend Repository
+
+This frontend connects to a FastAPI backend. For backend setup and API documentation, please refer to:
+
+**[AI Workflow MVP - Backend Repository](https://github.com/your-username/ai-workflow-mvp-backend)**
+
+The backend provides the following key endpoints:
+- `GET /workflows/` - Fetch all workflows
+- `POST /workflows/` - Create new workflows
+- `POST /workflows/{id}/fields` - Add fields to workflows
+- `POST /workflows/{id}/execute` - Execute workflows
 
 ## 📁 Project Structure
 
