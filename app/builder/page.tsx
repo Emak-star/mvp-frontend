@@ -80,7 +80,6 @@ export default function BuilderPage() {
       });
       
       const newWorkflowId = workflowResponse.data.id;
-      setWorkflowId(newWorkflowId);
       
       // Add each field to the workflow
       for (const field of formData.fields) {
